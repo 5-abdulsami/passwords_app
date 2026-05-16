@@ -1,44 +1,75 @@
-# 🔐 Passwords — Password Manager App
+# Passwords — Password Manager App
 
 A secure, offline-first password manager built with **Flutter**, designed to keep your credentials safe using **biometric authentication** and **local-only storage**. No cloud, no tracking, no internet dependency.
 
 ---
 
-## ✨ Features
+## Features
 
-- 🔐 **Biometric Authentication**  
+- **Biometric Authentication**  
   Secure app access using fingerprint or face recognition.
 
-- 📱 **Offline First**  
+- **Offline First**  
   All passwords are stored locally using SQLite. No network access required.
 
-- 🌙 **Dark Theme (Material 3)**  
+- **Dark Theme (Material 3)**  
   Clean, modern UI following Material Design 3 guidelines.
 
-- 💾 **Backup & Restore**  
+- **Backup & Restore**  
   Export and import passwords securely as JSON files.
 
-- 📋 **Copy to Clipboard**  
+- **Copy to Clipboard**  
   Quickly copy usernames or passwords with one tap.
 
-- 👁️ **Show / Hide Passwords**  
+- **Show / Hide Passwords**  
   Toggle password visibility when needed.
 
-- 🗑️ **Delete Confirmation**  
+- **Delete Confirmation**  
   Prevent accidental deletions with confirmation dialogs.
 
-- ✨ **Polished UI**  
+- **Polished UI**  
   Elegant typography using **Google Fonts (Outfit)**.
 
 ---
 
-## 📸 Screenshots
+## Screenshots
 
-> *(Add screenshots of the app UI here)*
+<table align="center">
+  <tr>
+    <td><img src="assets/app-ui/login.jpg" width="250" alt="Login Screen"></td>
+    <td><img src="assets/app-ui/passwords.jpg" width="250" alt="Passwords List"></td>
+    <td><img src="assets/app-ui/add-password.jpg" width="250" alt="Add Password Screen"></td>
+  </tr>
+  <tr>
+    <td align="center">Login</td>
+    <td align="center">Home Screen</td>
+    <td align="center">Add Password</td>
+  </tr>
+  <tr>
+    <td><img src="assets/app-ui/view-password.jpg" width="250" alt="View Password Screen"></td>
+    <td><img src="assets/app-ui/copy-password.jpg" width="250" alt="Copy Password Screen"></td>
+    <td><img src="assets/app-ui/save-password.jpg" width="250" alt="Save Password Screen"></td>
+  </tr>
+  <tr>
+    <td align="center">View Password</td>
+    <td align="center">Copy Password</td>
+    <td align="center">Save Password</td>
+  </tr>
+  <tr>
+    <td><img src="assets/app-ui/settings.jpg" width="250" alt="Settings Screen"></td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td align="center">Settings</td>
+    <td></td>
+    <td></td>
+  </tr>
+</table>
 
 ---
 
-## 🧱 Tech Stack
+## Tech Stack
 
 - **Framework**: Flutter `>= 3.10.4`
 - **State Management**: GetX `^4.7.3`
@@ -54,7 +85,7 @@ A secure, offline-first password manager built with **Flutter**, designed to kee
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 lib/
@@ -84,9 +115,9 @@ lib/
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
-### ✅ Prerequisites
+### Prerequisites
 
 - Flutter SDK `>= 3.10.4`
 - Dart SDK `>= 3.10.4`
@@ -96,7 +127,7 @@ lib/
 
 ---
 
-### 📥 Installation
+### Installation
 
 1. **Clone the repository**
    ```bash
@@ -116,7 +147,7 @@ lib/
 
 ---
 
-### 🏗️ Build Commands
+### Build Commands
 
 - **Build APK (Android)**
   ```bash
@@ -135,9 +166,9 @@ lib/
 
 ---
 
-## ⚙️ Configuration
+## Configuration
 
-### 🤖 Android Permissions
+### Android Permissions
 
 Biometric permission is already configured in `AndroidManifest.xml`:
 
@@ -147,15 +178,15 @@ Biometric permission is already configured in `AndroidManifest.xml`:
 
 ---
 
-### 🍎 iOS Configuration
+### iOS Configuration
 
 Biometric permissions are handled automatically by the `local_auth` package. No additional setup required beyond standard iOS project configuration.
 
 ---
 
-## 📘 Usage Guide
+## Usage Guide
 
-### 🔓 First Launch
+### First Launch
 
 1. Open the app.
 2. Authenticate using fingerprint or face recognition.
@@ -163,7 +194,7 @@ Biometric permissions are handled automatically by the `local_auth` package. No 
 
 ---
 
-### ➕ Adding a Password
+### Adding a Password
 
 1. Tap the **+** button on the home screen.
 2. Enter the title, username, and password.
@@ -171,7 +202,7 @@ Biometric permissions are handled automatically by the `local_auth` package. No 
 
 ---
 
-### 👀 Viewing Passwords
+### Viewing Passwords
 
 - Passwords are hidden by default (`••••••••••`).
 - Tap the **eye icon** to show or hide the password.
@@ -179,14 +210,14 @@ Biometric permissions are handled automatically by the `local_auth` package. No 
 
 ---
 
-### 🗑️ Deleting Passwords
+### Deleting Passwords
 
 1. Tap the **delete icon** on a password card.
 2. Confirm deletion in the dialog.
 
 ---
 
-### 💾 Backup & Restore
+### Backup & Restore
 
 1. Open **Settings** (gear icon).
 2. **Export**: Tap *Export Passwords* to save data as a JSON file.
@@ -194,7 +225,7 @@ Biometric permissions are handled automatically by the `local_auth` package. No 
 
 ---
 
-## 🧩 Key Components
+## Key Components
 
 ### `AuthController`
 
@@ -214,7 +245,7 @@ Custom Material Design 3 dark theme with Google Fonts integration.
 
 ---
 
-## 📦 Dependencies
+## Dependencies
 
 ```yaml
 dependencies:
@@ -236,19 +267,19 @@ dependencies:
 
 ---
 
-## 🔐 Security Notes
+## Security Notes
 
-✅ Biometric authentication required on launch  
-✅ Local-only storage (no cloud, no internet)  
-✅ Passwords hidden by default  
-✅ Secure clipboard handling  
+- Biometric authentication required on launch  
+- Local-only storage (no cloud, no internet)  
+- Passwords hidden by default  
+- Secure clipboard handling  
 
-⚠️ **Important**  
+**Important**  
 Passwords are currently stored **in plaintext** in the local SQLite database. For production use, it is strongly recommended to implement **database encryption**.
 
 ---
 
-## 🛣️ Future Enhancements
+## Future Enhancements
 
 - [ ] Database encryption
 - [ ] Password strength indicator
@@ -262,7 +293,7 @@ Passwords are currently stored **in plaintext** in the local SQLite database. Fo
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 Contributions are welcome!
 
@@ -283,7 +314,7 @@ Contributions are welcome!
 
 ---
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
 - GetX for state management
 - Google Fonts for typography
@@ -292,7 +323,7 @@ Contributions are welcome!
 
 ---
 
-## 👤 Author
+## Author
 
 **Abdul Sami**
 
@@ -300,9 +331,3 @@ Contributions are welcome!
 - Website: [abdulsami.live](https://abdulsami.live/)
 - Email: [5abdulsami2004@gmail.com](mailto:5abdulsami2004@gmail.com)
 - LinkedIn: [Abdul Sami](https://www.linkedin.com/in/5abdul-sami/)
-
----
-
-## ⭐ Support
-
-If you find this project helpful, please consider giving it a ⭐️ on GitHub!
