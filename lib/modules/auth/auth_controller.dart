@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:local_auth/local_auth.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -37,7 +38,7 @@ class AuthController extends GetxController {
       if (didAuthenticate) isAuthenticated.value = true;
       return didAuthenticate;
     } catch (e) {
-      print(e);
+      debugPrint(e.toString());
       return false;
     }
   }

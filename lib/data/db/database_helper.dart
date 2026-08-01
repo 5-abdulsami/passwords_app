@@ -1,6 +1,7 @@
 import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart';
 import '../models/password_model.dart';
+import '../models/folder_model.dart';
 
 class DatabaseHelper {
   static final DatabaseHelper instance = DatabaseHelper._init();
@@ -18,7 +19,12 @@ class DatabaseHelper {
     final dbPath = await getDatabasesPath();
     final path = join(dbPath, filePath);
 
-    return await openDatabase(path, version: 1, onCreate: _createDB);
+    return await openDatabase(
+      path,
+      version: 2,
+      onCreate: _createDB,
+      onUpgrade: _onUpgrade,
+    );
   }
 
   Future _createDB(Database db, int version) async {
@@ -26,15 +32,56 @@ class DatabaseHelper {
     const textType = 'TEXT NOT NULL';
 
     await db.execute('''
+CREATE TABLE folders (
+  id $idType,
+  name TEXT NOT NULL UNIQUE,
+  created_at $textType
+)
+''');
+
+    await db.execute('''
 CREATE TABLE passwords ( 
   id $idType, 
   title $textType,
   username $textType,
   password $textType,
+  folder TEXT DEFAULT 'General',
   created_at $textType
   )
 ''');
+
+    await _seedDefaultFolders(db);
   }
+
+  Future _onUpgrade(Database db, int oldVersion, int newVersion) async {
+    if (oldVersion < 2) {
+      await db.execute("ALTER TABLE passwords ADD COLUMN folder TEXT DEFAULT 'General'");
+      
+      const idType = 'INTEGER PRIMARY KEY AUTOINCREMENT';
+      const textType = 'TEXT NOT NULL';
+
+      await db.execute('''
+CREATE TABLE IF NOT EXISTS folders (
+  id $idType,
+  name TEXT NOT NULL UNIQUE,
+  created_at $textType
+)
+''');
+
+      await _seedDefaultFolders(db);
+    }
+  }
+
+  Future<void> _seedDefaultFolders(Database db) async {
+    final now = DateTime.now().toIso8601String();
+    await db.insert(
+      'folders',
+      {'name': 'General', 'created_at': now},
+      conflictAlgorithm: ConflictAlgorithm.ignore,
+    );
+  }
+
+  // --- Password CRUD Operations ---
 
   Future<int> create(Password password) async {
     final db = await instance.database;
@@ -46,7 +93,7 @@ CREATE TABLE passwords (
 
     final maps = await db.query(
       'passwords',
-      columns: ['id', 'title', 'username', 'password', 'created_at'],
+      columns: ['id', 'title', 'username', 'password', 'folder', 'created_at'],
       where: 'id = ?',
       whereArgs: [id],
     );
@@ -82,6 +129,41 @@ CREATE TABLE passwords (
       'passwords',
       where: 'id = ?',
       whereArgs: [id],
+    );
+  }
+
+  // --- Folder CRUD Operations ---
+
+  Future<int> createFolder(Folder folder) async {
+    final db = await instance.database;
+    return await db.insert(
+      'folders',
+      folder.toMap(),
+      conflictAlgorithm: ConflictAlgorithm.ignore,
+    );
+  }
+
+  Future<List<Folder>> readAllFolders() async {
+    final db = await instance.database;
+    final result = await db.query('folders', orderBy: 'id ASC');
+    return result.map((json) => Folder.fromMap(json)).toList();
+  }
+
+  Future<int> deleteFolder(int id, String folderName) async {
+    final db = await instance.database;
+
+    // First reassign all passwords in this folder to 'General'
+    await db.update(
+      'passwords',
+      {'folder': 'General'},
+      where: 'folder = ?',
+      whereArgs: [folderName],
+    );
+
+    return await db.delete(
+      'folders',
+      where: 'id = ? AND name != ?',
+      whereArgs: [id, 'General'], // Protect General folder from deletion
     );
   }
 

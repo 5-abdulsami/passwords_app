@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../core/widgets/unfocus_wrapper.dart';
 import 'auth_controller.dart';
 
 class LoginView extends StatefulWidget {
@@ -34,8 +35,12 @@ class _LoginViewState extends State<LoginView> {
       if (success) {
         Get.offAllNamed('/home');
       } else {
-        Get.snackbar('Error', 'Incorrect password',
-            backgroundColor: Theme.of(context).colorScheme.error, colorText: Colors.white);
+        Get.snackbar(
+          'Error',
+          'Incorrect password',
+          backgroundColor: Colors.redAccent,
+          colorText: Colors.white,
+        );
       }
     }
   }
@@ -50,63 +55,64 @@ class _LoginViewState extends State<LoginView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24.0),
-          child: Obx(() {
-            final hasPass = authController.hasPasswordSet.value;
-            // Also check if we are authenticated already?
-            if (authController.isAuthenticated.value) return const SizedBox.shrink();
+      body: UnfocusWrapper(
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24.0),
+            child: Obx(() {
+              final hasPass = authController.hasPasswordSet.value;
+              if (authController.isAuthenticated.value) return const SizedBox.shrink();
 
-            return Form(
-              key: _formKey,
-              child: SingleChildScrollView(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(Icons.lock_outline, size: 80, color: Theme.of(context).colorScheme.primary),
-                    const SizedBox(height: 32),
-                    Text(
-                      hasPass ? 'Welcome Back' : 'Set Master Password',
-                      style: Theme.of(context).textTheme.headlineMedium,
-                    ),
-                    const SizedBox(height: 32),
-                    TextFormField(
-                      controller: passwordController,
-                      obscureText: true,
-                      decoration: const InputDecoration(
-                        labelText: 'Master Password',
-                        prefixIcon: Icon(Icons.key),
+              return Form(
+                key: _formKey,
+                child: SingleChildScrollView(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(Icons.lock_outline, size: 80, color: Theme.of(context).colorScheme.primary),
+                      const SizedBox(height: 32),
+                      Text(
+                        hasPass ? 'Welcome Back' : 'Set Master Password',
+                        style: Theme.of(context).textTheme.headlineMedium,
                       ),
-                      validator: (v) => v!.isEmpty ? 'Required' : null,
-                    ),
-                    const SizedBox(height: 24),
-                    SizedBox(
-                      width: double.infinity,
-                      child: ElevatedButton(
-                        onPressed: hasPass ? _login : _setupPassword,
-                        child: Text(hasPass ? 'Login' : 'Set Password'),
+                      const SizedBox(height: 32),
+                      TextFormField(
+                        controller: passwordController,
+                        obscureText: true,
+                        decoration: const InputDecoration(
+                          labelText: 'Master Password',
+                          prefixIcon: Icon(Icons.key),
+                        ),
+                        validator: (v) => v!.isEmpty ? 'Required' : null,
                       ),
-                    ),
-                    if (hasPass && authController.isFingerprintEnabled.value) ...[
                       const SizedBox(height: 24),
-                      IconButton(
-                        icon: Icon(Icons.fingerprint, size: 48, color: Theme.of(context).colorScheme.secondary),
-                        onPressed: () async {
-                          bool success =
-                              await authController.authenticateWithBiometrics();
-                          if (success) {
-                            Get.offAllNamed('/home');
-                          }
-                        },
+                      SizedBox(
+                        width: double.infinity,
+                        child: ElevatedButton(
+                          onPressed: hasPass ? _login : _setupPassword,
+                          child: Text(hasPass ? 'Login' : 'Set Password'),
+                        ),
                       ),
-                      const Text('Tap to use Fingerprint'),
+                      if (hasPass && authController.isFingerprintEnabled.value) ...[
+                        const SizedBox(height: 24),
+                        IconButton(
+                          icon: Icon(Icons.fingerprint, size: 48, color: Theme.of(context).colorScheme.secondary),
+                          onPressed: () async {
+                            bool success =
+                                await authController.authenticateWithBiometrics();
+                            if (success) {
+                              Get.offAllNamed('/home');
+                            }
+                          },
+                        ),
+                        const Text('Tap to use Fingerprint'),
+                      ],
                     ],
-                  ],
+                  ),
                 ),
-              ),
-            );
-          }),
+              );
+            }),
+          ),
         ),
       ),
     );
