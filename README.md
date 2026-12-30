@@ -16,7 +16,7 @@ A secure, offline-first password manager built with **Flutter**, designed to kee
   Clean, modern UI following Material Design 3 guidelines.
 
 - **Backup & Restore**  
-  Export and import passwords securely as JSON files.
+  Export to a password-protected encrypted file (Argon2id + AES-256-GCM). Old JSON backups can still be imported.
 
 - **Copy to Clipboard**  
   Quickly copy usernames or passwords with one tap.
@@ -220,8 +220,8 @@ Biometric permissions are handled automatically by the `local_auth` package. No 
 ### Backup & Restore
 
 1. Open **Settings** (gear icon).
-2. **Export**: Tap *Export Passwords* to save data as a JSON file.
-3. **Import**: Tap *Import Passwords* to restore from a JSON backup.
+2. **Export**: Tap *Backup Passwords* and choose a backup password (at least 12 characters). It cannot be recovered if you forget it.
+3. **Import**: Tap *Restore Passwords* and pick an encrypted backup or an old JSON backup.
 
 ---
 
@@ -237,7 +237,7 @@ Singleton class managing all SQLite database operations (CRUD).
 
 ### `BackupService`
 
-Manages import/export of passwords using JSON files.
+Manages encrypted export, and import of encrypted and old JSON backups.
 
 ### `AppTheme`
 
@@ -262,6 +262,7 @@ dependencies:
   intl: ^0.20.2                  # Internationalization
   file_picker: ^10.3.8           # File picker
   permission_handler: ^12.0.1    # Runtime permissions
+  cryptography: ^2.9.0           # Backup encryption
   flutter_lints: ^6.0.0          # Linting rules
 ```
 
@@ -270,6 +271,8 @@ dependencies:
 ## Security Notes
 
 - Biometric authentication required on launch  
+- Master password locks for 30 minutes after 5 wrong attempts; fingerprint still works  
+- Backup files are encrypted  
 - Local-only storage (no cloud, no internet)  
 - Passwords hidden by default  
 - Secure clipboard handling  

@@ -31,13 +31,13 @@ class _LoginViewState extends State<LoginView> {
 
   void _login() async {
     if (_formKey.currentState!.validate()) {
-      bool success = await authController.loginWithPassword(passwordController.text);
-      if (success) {
+      final error = await authController.loginWithPassword(passwordController.text);
+      if (error == null) {
         Get.offAllNamed('/home');
       } else {
         Get.snackbar(
           'Error',
-          'Incorrect password',
+          error,
           backgroundColor: Colors.redAccent,
           colorText: Colors.white,
         );

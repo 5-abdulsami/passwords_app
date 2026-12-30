@@ -115,9 +115,17 @@ class HomeView extends StatelessWidget {
         );
       }
 
+      // Room below the last card so the Add Password button doesn't cover it.
+      final listPadding = EdgeInsets.fromLTRB(
+        16,
+        16,
+        16,
+        96 + MediaQuery.paddingOf(context).bottom,
+      );
+
       if (crossAxisCount == 1) {
         return ListView.builder(
-          padding: const EdgeInsets.all(16),
+          padding: listPadding,
           itemCount: items.length,
           itemBuilder: (context, index) {
             final password = items[index];
@@ -131,7 +139,7 @@ class HomeView extends StatelessWidget {
       }
 
       return GridView.builder(
-        padding: const EdgeInsets.all(16),
+        padding: listPadding,
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: crossAxisCount,
           childAspectRatio: 1.7,

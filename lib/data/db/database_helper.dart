@@ -167,6 +167,38 @@ CREATE TABLE IF NOT EXISTS folders (
     );
   }
 
+  // --- Restore ---
+
+  /// Adds the given entries in one transaction, so a failure changes nothing.
+  /// Passwords identical to an existing one are skipped.
+  /// Returns the number of passwords added.
+  Future<int> importAll(List<Password> passwords, List<Folder> folders) async {
+    final db = await instance.database;
+
+    return db.transaction((txn) async {
+      for (final folder in folders) {
+        await txn.insert(
+          'folders',
+          folder.toMap(),
+          conflictAlgorithm: ConflictAlgorithm.ignore,
+        );
+      }
+
+      (String, String, String, String) key(Password p) =>
+          (p.title, p.username, p.password, p.folder);
+
+      final existing = await txn.query('passwords');
+      final seen = existing.map((row) => key(Password.fromMap(row))).toSet();
+      var added = 0;
+      for (final password in passwords) {
+        if (!seen.add(key(password))) continue;
+        await txn.insert('passwords', password.toMap());
+        added++;
+      }
+      return added;
+    });
+  }
+
   Future<void> close() async {
     final db = await instance.database;
     db.close();
